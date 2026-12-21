@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.beaconhosting/beacon",
+  "title": "Beacon Hosting",
+  "description": "Get a game server set up for you (you just pay), then run it: mods, modpacks, console and files.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.beaconhosting.org",
+  "repository": {
+    "url": "https://github.com/BeaconHosting/beacon-ai",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.beaconhosting.org/img/LOGO_1.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.beaconhosting.org/api/mcp"
+    }
+  ]
+}

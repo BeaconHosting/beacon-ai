@@ -1,0 +1,15 @@
+{
+  "name": "beacon-hosting",
+  "description": "Beacon Hosting's plugins for Claude Code.",
+  "owner": {
+    "name": "Beacon Hosting",
+    "url": "https://www.beaconhosting.org"
+  },
+  "plugins": [
+    {
+      "name": "beacon",
+      "source": "./",
+      "description": "Get a new Beacon Hosting game server set up for you, or run the ones you have, from Claude."
+    }
+  ]
+}

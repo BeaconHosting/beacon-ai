@@ -1,0 +1,21 @@
+{
+  "name": "beacon",
+  "version": "1.0.0",
+  "contextFileName": "BEACON.md",
+  "mcpServers": {
+    "beacon": {
+      "httpUrl": "https://www.beaconhosting.org/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BEACON_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Beacon API key",
+      "description": "Create one at https://www.beaconhosting.org/account/apikey. It starts with bpat_.",
+      "envVar": "BEACON_API_KEY",
+      "sensitive": true
+    }
+  ]
+}
