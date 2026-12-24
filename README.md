@@ -17,6 +17,7 @@ This repository holds:
 
 - **The Beacon MCP server connection.** The server is at
   `https://www.beaconhosting.org/api/mcp` and has 24 tools.
+- **A second address for people with no account yet** (below).
 - **The `beacon-game-servers` skill**, in `skills/`. It's the playbook that
   tells the AI how to use those tools well: which order to install things in,
   how to check its work, and what to ask you first. Claude, ChatGPT, Codex and
@@ -26,6 +27,20 @@ This repository holds:
 
 Every tool, scope and the security model: https://www.beaconhosting.org/mcp
 (and as JSON at https://www.beaconhosting.org/.well-known/mcp-capabilities.json).
+
+## No Beacon account yet?
+
+Add `https://www.beaconhosting.org/api/mcp/store` to your AI app. It needs no
+sign-in and no key, and has seven tools: list games, recommend a plan, price an
+order, search mods, list mod versions, reserve a server, and follow the
+reservation.
+
+The AI reserves the server and gives you one link. Open it, sign in or create
+your account, check what's being ordered, then pay or start a free trial on
+Beacon's checkout. Beacon installs the server and what you asked for, and emails
+you its address when it's ready. Minecraft Java starts once you've accepted the
+Minecraft EULA. The AI only sees the server's address if you allow it on that
+page. An unused link lasts 7 days.
 
 ## What an AI app can and can't do
 
@@ -66,7 +81,7 @@ shows in your activity log as an API action.
 | App                          | How                           | Signs in with     |
 | ---------------------------- | ----------------------------- | ----------------- |
 | claude.ai and Claude Desktop | A custom connector            | Your Beacon login |
-| ChatGPT                      | A connector (developer mode)  | Your Beacon login |
+| ChatGPT (Business and up)    | A custom MCP server           | Your Beacon login |
 | Claude Code                  | The plugin, or one command    | Your Beacon login |
 | Codex (CLI, IDE, desktop)    | `config.toml`, plus the skill | An API key        |
 | Gemini CLI                   | The extension                 | An API key        |
@@ -79,7 +94,8 @@ These need no key:
 
 1. Add a custom connector with the URL `https://www.beaconhosting.org/api/mcp`.
    In claude.ai and Claude Desktop that's under Settings → Connectors. In
-   ChatGPT it needs developer mode.
+   ChatGPT it's Plugins → plus → Add custom MCP server (Business, Enterprise
+   and Edu plans).
 2. Connect. Beacon asks you to sign in (or create an account), then shows what
    the app wants to do. Untick anything you don't want, and allow it.
 3. To remove it later, open

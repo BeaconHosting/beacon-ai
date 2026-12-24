@@ -19,6 +19,12 @@ user plainly what changed and what is still waiting on them.
    and approve what you may do, with no key. Apps that take a request header
    instead use an API key from https://www.beaconhosting.org/account/apikey.
    Don't try to reach Beacon another way.
+   If they have no Beacon account yet, they can add
+   `https://www.beaconhosting.org/api/mcp/store` instead, which needs no
+   sign-in. Its tools search games, plans and mods and reserve a server. Give
+   the user the claim link it returns: they sign up and pay, or start a free
+   trial, there. Keep the progress code to yourself and use it to follow the
+   setup.
 2. **A new server, or one they have?** If the user wants a new server, go to
    "Getting the user a new server" below. Otherwise call `list_servers`. If
    they have more than one and it isn't clear which they mean, ask. Touch only

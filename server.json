@@ -3,7 +3,7 @@
   "name": "org.beaconhosting/beacon",
   "title": "Beacon Hosting",
   "description": "Get a game server set up for you (you just pay), then run it: mods, modpacks, console and files.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://www.beaconhosting.org",
   "repository": {
     "url": "https://github.com/BeaconHosting/beacon-ai",
@@ -20,6 +20,10 @@
     {
       "type": "streamable-http",
       "url": "https://www.beaconhosting.org/api/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://www.beaconhosting.org/api/mcp/store"
     }
   ]
 }
