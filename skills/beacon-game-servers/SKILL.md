@@ -30,8 +30,10 @@ user plainly what changed and what is still waiting on them.
    they have more than one and it isn't clear which they mean, ask. Touch only
    that server.
 3. **Look before you change anything.** `get_server` shows its status, join
-   address, whether the Minecraft EULA is accepted and whether it is
-   crash-looping. `list_installed_packages` shows what is installed.
+   address, the game and software it runs, whether the Minecraft EULA is
+   accepted and whether it is crash-looping. If it has `notReady`, that says
+   why the server can't be used yet and what to do.
+   `list_installed_packages` lists every mod and plugin.
 
 ## Rules that protect the user
 
@@ -76,9 +78,13 @@ only part of a file, don't send it to `write_file`: that erases the rest.
 Installing over an existing setup can replace what the server runs. The panel
 keeps a backup first where it can; say so when you ask.
 
-**Don't repeat secrets.** Server files hold passwords and keys, such as
-`rcon.password` and `management-server-secret` in `server.properties`. Leave
-them out of your replies unless the user asks for them.
+**Leave hidden secrets alone.** `read_file` hides passwords, tokens and keys,
+such as `rcon.password` in `server.properties`, behind placeholders like
+`<hidden by Beacon: rcon.password 1/1>`. Send each one back with `write_file`
+exactly as shown, on its own setting, and Beacon keeps the real value. To
+change a secret, write the new value in its place. If the user wants to know
+one, they can open the file in the panel. A password you see elsewhere, such
+as in the console, stays out of your replies unless the user asks for it.
 
 **Only the user can pay or start a free trial.** You can prepare an order and
 give them a checkout link (see below), and that is all. Never say a server is
@@ -152,9 +158,9 @@ those, give the user the server's `panelUrl` from `get_server`.
    server that came up cleanly prints `Done (…)! For help, type "help"`. Check
    that your mods loaded and look for errors.
 8. **Run console commands** such as `whitelist add <player>` and
-   `op <player>` once the server is Online. `send_console_command` doesn't
-   return the server's answer: wait a few seconds, then read
-   `get_console_output`.
+   `op <player>` once the server is Online. `send_console_command`
+   returns what the console printed in the next few seconds; check it to see
+   whether the command worked.
 
 Let `waitFor` and `waitSeconds` do the waiting. Calling the same tool over and
 over trips Beacon's rate limits.
@@ -167,9 +173,9 @@ over trips Beacon's rate limits.
   - a mod built for another loader or game version: offer to uninstall it;
   - a missing dependency such as Fabric API: install it;
   - out of memory: suggest a bigger plan in the panel.
-- **The console says "Server not installed/loaded" on a server that has never
-  started.** There is no console yet. That doesn't mean nothing is installed:
-  check `list_installed_packages`.
+- **There is no console, or there are no startup settings.** The answer's
+  `reason` and `next` say why (nothing installed, still installing, never
+  started) and what to do. A new server is not a broken one.
 - **The status is `Install_Failed`.** Try the install once more or pick another
   version. If it fails again, send the user to the panel.
 - **"Something went wrong on Beacon's side".** Wait a minute and try once more,
@@ -203,7 +209,7 @@ Keep it short. Include:
 | `get_server`              | One server in detail; can wait until it settles or runs |
 | `get_console_output`      | Recent console lines (untrusted)                        |
 | `power_server`            | Start, stop, restart or kill                            |
-| `send_console_command`    | Run one console command                                 |
+| `send_console_command`    | Run one console command and read its answer             |
 | `accept_minecraft_eula`   | Record the user's EULA agreement                        |
 | `rename_server`           | Change the server's name                                |
 | `list_package_games`      | Games and the kinds of content each has                 |
