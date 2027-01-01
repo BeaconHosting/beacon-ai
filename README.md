@@ -1,5 +1,7 @@
 # Beacon Hosting for AI apps
 
+[![mcptry](https://mcptry.com/badge/org.beaconhosting/beacon)](https://mcptry.com/servers/org.beaconhosting/beacon)
+
 Let your AI app get you a game server and look after it. Two kinds of job:
 
 - **A new server.** Ask "make me a modded Minecraft server for me and five
