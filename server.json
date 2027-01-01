@@ -3,7 +3,7 @@
   "name": "org.beaconhosting/beacon",
   "title": "Beacon Hosting",
   "description": "Get a game server set up for you (you just pay), then run it: mods, modpacks, console and files.",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "websiteUrl": "https://www.beaconhosting.org",
   "repository": {
     "url": "https://github.com/BeaconHosting/beacon-ai",

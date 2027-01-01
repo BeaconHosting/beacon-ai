@@ -16,7 +16,7 @@ Let your AI app get you a game server and look after it. Two kinds of job:
 This repository holds:
 
 - **The Beacon MCP server connection.** The server is at
-  `https://www.beaconhosting.org/api/mcp` and has 24 tools.
+  `https://www.beaconhosting.org/api/mcp` and has 48 tools.
 - **A second address for people with no account yet** (below).
 - **The `beacon-game-servers` skill**, in `skills/`. It's the playbook that
   tells the AI how to use those tools well: which order to install things in,
@@ -61,13 +61,21 @@ It **can** run your servers:
 - read the console and run console commands, such as whitelisting players;
 - install server software, mods, plugins and modpacks, and remove them;
 - change startup settings;
-- read, write and delete server files (deleted files go to the recycling bin);
+- read, write, move, compress, extract and delete server files, undo an edit
+  and restore deleted files;
+- show live CPU, memory and disk;
+- list backups and take one (the server stops for it);
+- restart, run commands or take backups on a schedule;
+- set up a BlueMap or squaremap web map;
+- with Beacon Companion on Minecraft Java (in beta, where it is turned on),
+  ban, mute, warn and kick players and give or take ranks;
 - rename servers.
 
 It **can't** pay for you or start a free trial for you: you do that on
 Beacon's checkout page, from the link it gives you. A link buys nothing until
 you pay. Beacon's AI tools **don't include** billing, upgrades, cancelling,
-deleting servers, inviting people, managing API keys, restoring backups, or
+deleting servers, inviting people, managing API keys, restoring or
+deleting backups, or
 changing databases or ports. Those stay in the panel.
 
 It never accepts the Minecraft EULA for you: it asks first. When you buy a

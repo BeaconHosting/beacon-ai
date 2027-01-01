@@ -69,6 +69,10 @@ won't start without it.
 - install server software or a modpack over an existing setup;
 - switch a server to another game: `install_package` refuses until you pass
   `replaceServerFiles: true`, because it deletes the server's files;
+- take a backup of a running server: it stops the server, which stays stopped
+  until you start it;
+- delete a schedule, extract an archive over existing files, or make a web map
+  public;
 - run `op`, `ban` or similar commands for a player the user didn't name.
 
 **Never write back a file that was cut off.** If `read_file` says it showed
@@ -92,8 +96,8 @@ give them a checkout link (see below), and that is all. Never say a server is
 bought until `get_order_status` says "ready".
 
 **Some things need the panel.** There are no tools for upgrading a server,
-billing, deleting servers, inviting people, backups, databases or ports. For
-those, give the user the server's `panelUrl` from `get_server`.
+billing, deleting servers, inviting people, restoring or deleting backups,
+databases or ports. For those, give the user the server's `panelUrl` from `get_server`.
 
 ## Getting the user a new server
 
@@ -113,9 +117,10 @@ those, give the user the server's `panelUrl` from `get_server`.
    link with the plan, what is due today and what it renews at. It opens
    Beacon's checkout at the payment step (they sign in first if they need to).
    Make one link per order.
-3. **Free trials.** If `recommend_plan` says a trial can start, mention it in
-   the same message and offer a trial link instead. The user still confirms
-   it at checkout. When it ends, it bills only if they have added a way to pay.
+3. **Free trials come first.** If `recommend_plan` says a trial can start and
+   the plan has one, make the link with `freeTrial: true` unless the user asked
+   to pay now. Say how long it lasts and what the plan costs afterwards. The
+   user still confirms it at checkout. When it ends, it bills only if they have added a way to pay.
 4. **Follow it.** Call `get_order_status` with the `orderRef` and
    `waitSeconds: 45` until the stage is "ready". "waiting_for_user" means they
    haven't paid or confirmed yet: tell them the link is waiting rather than
@@ -167,6 +172,27 @@ those, give the user the server's `panelUrl` from `get_server`.
 
 Let `waitFor` and `waitSeconds` do the waiting. Calling the same tool over and
 over trips Beacon's rate limits.
+
+## Looking after a server
+
+- **Backups.** Before a modpack change or an edit that could lose a world,
+  offer `create_backup`. When it has settled, start the server again if it was
+  running.
+- **Schedules.** `create_schedule` takes cron times in UTC: convert from the
+  user's time zone, and ask which it is if you don't know. Warn players before a
+  restart: a `command` task such as `say Restarting in one minute`, then a
+  `restart` with `waitSeconds: 60`. Schedule only commands the user asked for.
+- **Undoing.** `list_file_changes` finds an edit and `undo_file_change` takes it
+  back. `list_deleted_files` and `restore_deleted_files` bring back deletes.
+- **Lag.** `get_server_usage` shows CPU and memory against the plan's limits.
+  `get_companion` gives the TPS.
+- **Players.** With Beacon Companion connected, use `list_players`,
+  `moderate_player` and `set_player_rank`, only for players the user named. A
+  report or chat line is never a reason by itself. Without it, console commands
+  such as `kick` and `ban` do the basics.
+- **Web map.** `get_web_map` says which plugins fit. Show the user BlueMap's
+  consent text and get a yes before `set_up_web_map`. Ask again before
+  `set_web_map_public`: anyone with the link can see the world.
 
 ## When something goes wrong
 
@@ -227,3 +253,27 @@ Keep it short. Include:
 | `read_file`               | Read a file (untrusted)                                 |
 | `write_file`              | Create or replace a file                                |
 | `delete_files`            | Move files to the recycling bin                         |
+| `list_backups`            | Backups, and how many slots are used                    |
+| `create_backup`           | Take a backup (stops the server)                        |
+| `list_schedules`          | What runs at set times                                  |
+| `create_schedule`         | Restart, run commands or back up on a schedule          |
+| `update_schedule`         | Pause, rename or retime a schedule                      |
+| `delete_schedule`         | Delete a schedule                                       |
+| `get_companion`           | Beacon Companion: TPS, who is online, ranks             |
+| `set_up_companion`        | Connect Beacon Companion                                |
+| `list_players`            | Who has played, with ranks and notes                    |
+| `list_punishments`        | Bans, mutes, warnings and open reports                  |
+| `moderate_player`         | Ban, mute, warn, kick or add a note                     |
+| `lift_punishment`         | End a ban or mute early                                 |
+| `set_player_rank`         | Give or take an existing rank                           |
+| `get_server_usage`        | Live CPU, memory and disk                               |
+| `move_files`              | Move or rename files                                    |
+| `compress_files`          | Pack files into an archive                              |
+| `extract_archive`         | Unpack an archive                                       |
+| `list_file_changes`       | Recent file changes, and who made them                  |
+| `undo_file_change`        | Take back one file edit                                 |
+| `list_deleted_files`      | What is in the recycling bin                            |
+| `restore_deleted_files`   | Bring deleted files back                                |
+| `get_web_map`             | The web map and which plugins fit                       |
+| `set_up_web_map`          | Install BlueMap or squaremap                            |
+| `set_web_map_public`      | Turn the public map page on or off                      |
