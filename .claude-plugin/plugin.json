@@ -2,7 +2,7 @@
   "name": "beacon",
   "displayName": "Beacon Hosting",
   "icon": "./.claude-plugin/icon.png",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Get a new Beacon Hosting game server set up for you, or run the ones you have, from Claude. It picks a plan sized for your group and gives you a checkout link to pay or start a free trial, then installs server software, mods and modpacks, starts the server, reads the console, edits files and settings, and gives you the address to join. Signs in with your Beacon account.",
   "author": {
     "name": "Beacon Hosting",

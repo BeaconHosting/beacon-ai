@@ -83,10 +83,14 @@ shows in your activity log as an API action.
 | claude.ai and Claude Desktop | A custom connector            | Your Beacon login |
 | ChatGPT (Business and up)    | A custom MCP server           | Your Beacon login |
 | Claude Code                  | The plugin, or one command    | Your Beacon login |
-| Codex (CLI, IDE, desktop)    | `config.toml`, plus the skill | An API key        |
-| Gemini CLI                   | The extension                 | An API key        |
-| Cursor (now Grok Build)      | `mcp.json`                    | An API key        |
-| VS Code (GitHub Copilot)     | `mcp.json`                    | An API key        |
+| Codex (CLI, IDE, desktop)    | One command, plus the skill   | Your Beacon login |
+| Gemini CLI                   | One command, or the extension | Your Beacon login |
+| Cursor (now Grok Build)      | One button                    | Your Beacon login |
+| VS Code (GitHub Copilot)     | One button                    | Your Beacon login |
+
+The quickest way is https://www.beaconhosting.org/mcp/setup: pick your app and
+press its button. Claude, Cursor and VS Code open with Beacon filled in; for the
+others it copies what to paste. Then allow the app on Beacon's page.
 
 ### claude.ai, Claude Desktop and ChatGPT
 
@@ -118,30 +122,44 @@ Or connect only the server, the same way:
 
 ```sh
 claude mcp add --scope user --transport http beacon https://www.beaconhosting.org/api/mcp
+claude mcp login beacon
 ```
 
-Or with an API key instead of signing in (see "Apps that use an API key"
+Or with an API key instead of signing in (see "With an API key instead"
 below):
 
 ```sh
 claude mcp add --scope user --transport http beacon https://www.beaconhosting.org/api/mcp --header "Authorization: Bearer <your API key>"
 ```
 
-## 2. Apps that use an API key
+### Codex and Gemini CLI
 
-Go to **Account → API keys** in the panel
+Codex adds the server and signs you in:
+
+```sh
+codex mcp add beacon --url https://www.beaconhosting.org/api/mcp
+```
+
+For Gemini CLI, add it, then start Gemini CLI and type `/mcp auth beacon`:
+
+```sh
+gemini mcp add --scope user --transport http beacon https://www.beaconhosting.org/api/mcp
+```
+
+## 2. With an API key instead
+
+For a machine with no browser to sign in from.
+
+Go to **Account → AI apps and API keys** in the panel
 (https://www.beaconhosting.org/account/apikey) and create a key. It starts
-with `bpat_`. The same page has a **Connect an AI app** card: pick your app
-and it makes the key and gives you the command or config below with the key
-already filled in.
+with `bpat_`. Put it in the command or config below.
 
 The key is a full account key, like a password. An app that holds it can use
 Beacon's API as you, not only the AI tools, and coding agents can read their
 own config file. Connect only apps you trust. The commands and config below
 keep the key in the app's config file and, for terminal commands, in your
-shell history. Keys made by the Connect card expire after 90 days. You can
-revoke a key on the same page at any time, and changing your password or email
-revokes every key.
+shell history. You can revoke a key on the same page at any time, and changing
+your password or email revokes every key.
 
 ### Codex
 
