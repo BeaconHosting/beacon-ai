@@ -21,10 +21,12 @@ user plainly what changed and what is still waiting on them.
    Don't try to reach Beacon another way.
    If they have no Beacon account yet, they can add
    `https://www.beaconhosting.org/api/mcp/store` instead, which needs no
-   sign-in. Its tools search games, plans and mods and reserve a server. Give
-   the user the claim link it returns: they sign up and pay, or start a free
-   trial, there. Keep the progress code to yourself and use it to follow the
-   setup.
+   sign-in. `start_trial_server` there gets them a free trial server once they
+   agree to Beacon's terms and, for Minecraft Java, the EULA. If it answers
+   `started: false`, they open its link and press one button. Then run the
+   server with that address's tools, passing the `orderRef` and `progressCode`
+   to each; never show the progress code. They sign up from the link to keep
+   the server. To pay straight away, use `reserve_server` instead.
 2. **A new server, or one they have?** If the user wants a new server, go to
    "Getting the user a new server" below. Otherwise call `list_servers`. If
    they have more than one and it isn't clear which they mean, ask. Touch only
@@ -91,8 +93,8 @@ change a secret, write the new value in its place. If the user wants to know
 one, they can open the file in the panel. A password you see elsewhere, such
 as in the console, stays out of your replies unless the user asks for it.
 
-**Only the user can pay or start a free trial.** You can prepare an order and
-give them a checkout link (see below), and that is all. Never say a server is
+**Only the user can pay.** You can prepare an order and give them a checkout
+link (see below), where they also confirm a free trial on their account. Never say a server is
 bought until `get_order_status` says "ready".
 
 **Some things need the panel.** There are no tools for upgrading a server,
