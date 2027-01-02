@@ -33,19 +33,15 @@ Every tool, scope and the security model: https://www.beaconhosting.org/mcp
 ## No Beacon account yet?
 
 Add `https://www.beaconhosting.org/api/mcp/store` to your AI app. It needs no
-sign-in and no key.
+sign-in and no key. Your AI app can list games, recommend a plan, price an
+order, search mods, reserve a server and follow the reservation.
 
-The AI asks you to agree to Beacon's terms and, for Minecraft Java, the
-Minecraft EULA. It then gets you a free trial server with no email, password or
-card, sets it up and runs it for you. You may be asked to open a link and press
-one button first. To keep the server, sign up from that same link, before or up
-to 7 days after the trial ends, and add a way to pay. The AI's access through
-this address then ends: connect `https://www.beaconhosting.org/api/mcp` to go
-on.
-
-If you'd rather pay now, or you have an account already, the AI reserves a
-server instead and gives you a link to finish the order on Beacon's checkout.
-An unused link lasts 7 days.
+The AI reserves the server and gives you one link. Open it, sign in or create
+your account, check what's being ordered, then pay or start a free trial on
+Beacon's checkout. Beacon installs the server and what you asked for, and emails
+you its address when it's ready. Minecraft Java starts once you've accepted the
+Minecraft EULA. The AI only sees the server's address if you allow it on that
+page. An unused link lasts 7 days.
 
 ## What an AI app can and can't do
 
@@ -76,8 +72,8 @@ It **can** run your servers:
   ban, mute, warn and kick players and give or take ranks;
 - rename servers.
 
-It **can't** pay for you: you do that on Beacon's checkout page, from the link
-it gives you. With your account connected, a free trial is confirmed there too. A link buys nothing until
+It **can't** pay for you or start a free trial for you: you do that on
+Beacon's checkout page, from the link it gives you. A link buys nothing until
 you pay. Beacon's AI tools **don't include** billing, upgrades, cancelling,
 deleting servers, inviting people, managing API keys, restoring or
 deleting backups, or

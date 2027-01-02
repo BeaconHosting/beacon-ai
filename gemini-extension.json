@@ -1,6 +1,6 @@
 {
   "name": "beacon",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "contextFileName": "BEACON.md",
   "mcpServers": {
     "beacon": {
